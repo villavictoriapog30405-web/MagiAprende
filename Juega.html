@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MagiAprende</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <main class="tarjeta-juego">
+    <h1> RETO MAGICO </h1>
+    <p>Elige una materia y demuestra lo que sabes</p>
+    <div id="categorias">
+        <button onclick="elegir('lengua')"> LENGUA Y COMUNICACION </button>
+        <button onclick="elegir('Pensamiento')">PENSAMIENTO MATEMATICO </button>
+        <button onclick="elegir('Humanidades')"> HUMANIDADES </button>
+        <button onclick="elegir('CNEyT')"> CNEyT NUESTRO HOGAR </button>
+    </div>
+
+    <h2 id="pregunta"></h2>
+    <div id="opciones"></div>
+    <p id="mensaje"></p>
+    <p id="puntos">Puntos:0</p>
+    <button id="btnSiguiente"onclick="siguiente()">siguiente</button>
+    </main>
+    <script>
+        let datos ={
+            lengua :  [
+            ["¿Que es un Poema?",["Una noticia","Una obra poetica","Una receta"],1],
+            ["¿Que es una estrofa?",["Una palabra","Un grupo de versos","Un titulo"],1],
+            ["¿Que es la rima?",["Repeticion de sonidos al final de versos","Una oracion","Un parrafo"],0],
+            ["¿Que es una metafora?",["Una cpmparacion directa","Un personaje","Un verso"],0],
+            ["¿Que es el ensayo?",["Un cuento","Un texto que desarrola ideas","Una cancion"],1],
+            ["¿Que es el romanticismo?",["Un movimiento literaio","Una operacion","Un ecosistema"],0],
+            ["¿Que es una comparacion o simil?",["Una noticia","Una rima","Rela ionar usando como o parece"],2],
+
+            ],
+
+            Pensamiento : [
+            ["¿Que propiedad indica que 3 + 5= 5 + 3?",["Asociativa","Comunicativa","Distribuitiva"],1],
+            ["¿Cuanto es (-4) x 3?",["12","-12","7"],1],
+            ["Cual fraccion equivale a 1/2?",["2/4","3/5","6/8"],0],
+            ["¿Cuanto es 7x8?",["54","56","64"],1],
+            ["¿Cuanto es 15 - 23?",["8","-8","-2"],1],
+            ["Si x + 5= 12¿Cuanto vale x?",["5","7","12"],1],
+            ["¿Cuanto es 1/2 + 1/2? "["1","1/2","2"],0]
+            ],
+
+            Humanidades :[
+            ["¿Que estudia la omtologia?",["Los numeros","La naturaleza del ser","Los animales"],1],
+            ["¿Que es la moral?",["Normas de conductas","Una ciencia natural","Una operacion"],0],
+            ["¿Que promueve el pensamiento critico?",["Creer todo","Evitar preguntas","Evaluar informacion"],2],
+            ["¿Que estudia la etica?",["Los palnetas","La conducta humana","Las plantas"],1],
+            ["¿Que es el empirismo?",["Aprender mediante la experiencia","Resolver ecuaciones","Estudiar rocas"],0],
+            ["¿Que es el conoximiento?",["Una emocion","Comprender algo","Una celula"],1],
+            ["¿Que hace una persona critica?",["Acepta todo","Nunca pregunta","Analiza ideas"],2]
+            ],
+
+            CNEyT : [
+            ["¿Que es la biosfera?",["La zona donde existe vida","Una estrella","Un tipo de roca"],0],
+            ["¿Que gas necesitamos para respirar?",["Helio","Oxigeno","Hidrogeno"],1],
+            ["¿Que muestran las cadenas troficas?",["El flujo de alimentacion entre los seres vivos","La fases de la luna","Los tipos de rocas"],0],
+            ["¿Que molecula contitene informacion genetica?",["ADN","Agua","Sal"],0],
+            ["¿Que es un ecosistema?",["Solo animales","Seres vivos y su entorno","Solo plantas"],1],
+            ["¿Que es un factor Abiotico?",["Un animal","Un hongo","El agua o la luz solar"],2]
+            ],
+        };
+
+        let lista=[], n=0, puntos=0, listo=false;
+        function elegir(t){
+            lista=datos[t]; n=0; puntos=0;
+            document.getElementById("categorias").hidden=true;
+            mostrar();
+        }
+
+        function mostrar(){
+            document.getElementById("btnSiguiente").hidden = true;
+            listo=false;
+            pregunta.textContent=lista[n][0];
+            opciones.innerHTML="";
+            mensaje.textContent="";
+            lista[n][1].forEach((x,i)=>{
+                let b=document.createElement("button");
+                b.textContent=x;
+                b.onclick=()=>{
+                    if (listo) return;
+                    listo=true;
+                    if (i == lista[n][2]) puntos++;
+                    mensaje.textContent = i == lista[n][2]?"¡Correcto!": "¡Intenta otra vez";
+                    puntosEl.textContent= "Puntos:"+ puntos;
+                    document.getElementById("btnSiguiente").hidden = false;
+                };
+                opciones.appendChild(b);
+            });
+            puntosEl.textContent="Puntos:"+puntos;
+        }
+
+        let puntosEl=document.getElementById("Puntos");
+
+        function siguiente(){
+            if (!listo){
+                mensaje.textContent="¡Elige una respuesta!";
+                return;
+            }
+            if(++n<lista.length){
+                mostrar();
+            }
+            
+            else{
+                pregunta.textContent="¡Terminaste!";
+                opciones.innerHTML="";
+                mensaje.textContent="Puntos:"+puntos;
+                categorias.hidden=false;
+                document.getElementById("btnSiguiente").hidden= true;
+            }
+        }
+    </script>
+    
+<div style="text-align: center; margin: 60px 0;">
+    <a href="/" style="text-decoration: none; background: #e2e8f0; color: #334155; padding: 10px 20px; border-radius: 10px; font-weight: bold;"> regresar al inicio </a>
+  </div>
+
+</body>
+</html>

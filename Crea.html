@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<div class="crea"></div>
+<meta charset="UTF-8">
+    <title>Crea - MagiAprende</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MagiAprende - Zona Crea</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header style="text-align: center; padding: 25px;">
+    <h1>Diseña tu Estudio</h1>
+    <p>Crea tus propias tarjetas de memorización personalizadas para repasar tus exámenes del CECYTEM.</p>
+  </header>
+
+  <!-- FORMULARIO PARA CREAR LA TARJETA -->
+  <main class="seccion-crea" style="max-width: 600px; margin: 0 auto; padding: 20px;">
+    
+    <div class="tarjeta-formulario" style="background: #ffffff; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border: 2px solid #f1f5f9;">
+      <h3>🛠️ Constructor de Flashcards</h3>
+      
+      <div style="margin-bottom: 15px;">
+        <label style="display: block; font-weight: bold; margin-bottom: 5px; color: #334155;">Selecciona la Materia:</label>
+        <select id="input-materia" style="width: 100%; padding: 10px; border-radius: 10px; border: 2px solid #cbd5e1;">
+          <option value="filosofia">🧠 Filosofía</option>
+          <option value="lengua">📖 Lengua y Comunicación</option>
+          <option value="cneyt">🌱 CNEyT (Ciencias)</option>
+          <option value="mate">📐 Pensamiento Matemático</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom: 15px;">
+        <label style="display: block; font-weight: bold; margin-bottom: 5px; color: #334155;">Pregunta o Concepto (Frente):</label>
+        <input type="text" id="input-frente" placeholder="Ej. ¿Qué es la mayéutica de Sócrates?" style="width: 100%; padding: 10px; border-radius: 10px; border: 2px solid #cbd5e1; box-sizing: border-box;">
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; font-weight: bold; margin-bottom: 5px; color: #334155;">Respuesta o Explicación (Atrás):</label>
+        <textarea id="input-atras" placeholder="Ej. Método basado en hacer preguntas..." style="width: 100%; padding: 10px; border-radius: 10px; border: 2px solid #cbd5e1; height: 80px; box-sizing: border-box;"></textarea>
+      </div>
+
+      <button onclick="crearTarjetaPersonalizada()" style="background: #2563eb; color: #fff; border: none; padding: 12px 20px; border-radius: 12px; font-weight: bold; width: 100%; cursor: pointer;">
+        🚀 Generar y Guardar Tarjeta
+      </button>
+    </div>
+
+    <!-- CONTENEDOR DONDE APARECEN LAS TARJETAS CREADAS -->
+    <h2 style="margin-top: 40px; text-align: center; color: #1e293b;">Tus Tarjetas Creadas</h2>
+    <div id="contenedor-tarjetas-dinamicas" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+      <!-- Aquí se insertarán las tarjetas creadas por el usuario -->
+    </div>
+
+  </main>
+
+  <div style="text-align: center; margin: 40px 0;">
+    <a href="/" style="text-decoration: none; background: #e2e8f0; color: #334155; padding: 10px 20px; border-radius: 10px; font-weight: bold;">⬅️ Regresar al Inicio</a>
+  </div>
+
+  <!-- JAVASCRIPT PARA CREAR LAS TARJETAS AL INSTANTE -->
+  <script>
+    function crearTarjetaPersonalizada() {
+      const materia = document.getElementById('input-materia').value;
+      const frente = document.getElementById('input-frente').value;
+      const atras = document.getElementById('input-atras').value;
+      const contenedor = document.getElementById('contenedor-tarjetas-dinamicas');
+
+      if (!frente || !atras) {
+        alert("⚠️ Por favor completa ambos campos para generar tu tarjeta.");
+        return;
+      }
+
+      // Crear el elemento de la tarjeta 3D
+      const cardHTML = `
+        <div class="tarjeta-flash" onclick="this.classList.toggle('girada')" style="perspective: 1000px; height: 200px; cursor: pointer;">
+          <div class="tarjeta-inner" style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d;">
+            
+            <div class="tarjeta-frente ${materia}" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;">
+              <span style="font-size: 11px; font-weight: bold; text-transform: uppercase; color: #64748b;">${materia}</span>
+              <h4 style="color: #1e293b; margin: 0; font-size: 16px;">${frente}</h4>
+              <span style="font-size: 11px; color: #0284c7;">🔄 Clic para girar</span>
+            </div>
+
+            <div class="tarjeta-atras ${materia}" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: #3b82f6; color: white; border-radius: 16px; padding: 20px; box-sizing: border-box; transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center;">
+              <h4 style="margin: 0 0 8px 0; font-size: 14px; opacity: 0.9;">Respuesta:</h4>
+              <p style="margin: 0; font-size: 14px;">${atras}</p>
+            </div>
+
+          </div>
+        </div>
+      `
+
+
+      contenedor.innerHTML += cardHTML;
+
+      // Limpiar campos
+      document.getElementById('input-frente').value = '';
+      document.getElementById('input-atras').value = '';
+    }
+  </script>
+
+  <!-- Estilo rápido para el giro 3D de las tarjetas creadas -->
+  <style>
+    .tarjeta-flash.girada .tarjeta-inner {
+      transform: rotateY(180deg);
+    }
+  </style>
+

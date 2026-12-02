@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pensamiento Matematico</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="grid-tarjetas-mate"></div>
+    <header class="header-materia">
+        <h1>Pensamiento Matematico</h1>
+        <div class="slogan-badge">
+            Piensa • Calcula • Avanza
+        </div>
+    </header>
+
+    <main class="grid-temas">
+
+        <article class="card-tema">
+            <h2>1. Propiedades de las operaciones aritméticas</h2>
+            <p>Las operaciones aritméticas suelen cumplir ciertas propiedades que facilitan los cálculos.</p>
+            
+            <ul class="lista-conceptos">
+                <li>
+                    <strong>• Conmutativa:</strong><br>
+                    El orden de los números no cambia el resultado.
+                    <div class="box-ejemplo">Ejemplo: 3 + 5 = 5 + 3</div>
+                </li>
+      
+                <li>
+                    <strong>• Asociativa:</strong><br>
+                    La forma de agrupar no cambia el resultado.
+                    <div class="box-ejemplo">Ejemplo: (2+3)+4 = 2 + (3+4)</div>
+                </li>
+                <li>
+                    <strong>• Distributiva:</strong><br>
+                    Multiplicar un número por una suma.
+                    <div class="box-ejemplo">Ejemplo: 2(3+4) = 6 + 8 = 14</div>
+                </li>
+            </ul>
+        </article>
+
+        <article class="card-tema">
+            <h2>2. Leyes de los signos</h2>
+            <p>Nos ayudan a saber si el resultado será positivo o negativo.</p>
+            <p><strong>Multiplicación y división:</strong></p>
+            <p class="formula">(+) × (+) = +<br>(-) × (-) = +<br>(+) × (-) = -<br>(-) × (+) = -</p>
+            
+            <p><strong>Ejemplos:</strong></p>
+            <div class="box-ejemplo">
+                • 4 × 3 = 12<br>
+                • (-4) × (-3) = 12<br>
+                • (-4) × 3 = -12
+            </div>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article class="card-tema">
+            <h2>3. Equivalencia de fracciones</h2>
+            <p>Dos fracciones son equivalentes cuando representan la misma cantidad.</p>
+            <div class="box-ejemplo">Ejemplo: 1/2 = 2/4 = 3/6</div>
+
+            <p><strong>¿Cómo obtenerlas?</strong></p>
+            <p>Multiplica o divide el numerador y el denominador por el mismo número (distinto de cero).</p>
+            
+            <div class="box-ejemplo">
+                Ejemplo:<br>1/2 × 2/2 = 2/4
+            </div>
+        </article>
+
+    </main>
+
+</body>
+</html>
+
+<head>
+    <meta charset="utf-8"/>
+    <title>Clases</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<!-- Tarjeta 1: Ecuaciones de Primer Grado (Lineales) -->
+      <div class="tarjeta-mate tarjeta-crema">
+        <h3>1. Ecuaciones Lineales</h3>
+        <p style="font-size: 18px; line-height: 1.6;">
+          Igualdades donde la incógnita ($x$) tiene exponente 1. Se resuelven agrupando términos y despejando la variable.
+        </p>
+
+        <div class="caja-ejemplo centro" style="font-size: 18px; margin-bottom: 12px;">
+          <strong>Forma General:</strong><br>
+          <span style="color: #1e3a8a;"><strong>ax + b = 0</strong></span>
+        </div>
+
+        <div class="caja-ejemplo" style="font-size: 16px; line-height: 1.5;">
+          <strong>Ejemplo resuelto:</strong><br>
+          3x - 6 = 12<br>
+          3x = 12 + 6<br>
+          3x = 18  <strong>x = 6</strong>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Ecuaciones Cuadráticas (Segundo Grado) -->
+      <div class="tarjeta-mate tarjeta-crema">
+        <h3>2. Ecuaciones Cuadráticas</h3>
+        <p style="font-size: 18px; line-height: 1.6;">
+          Igualdades donde el mayor exponente de la variable es 2. Se resuelven por factorización o fórmula general.
+        </p>
+
+        <div class="caja-ejemplo centro" style="font-size: 18px; margin-bottom: 12px;">
+          <strong>Fórmula General:</strong><br>
+          <span style="color: #1e3a8a;"><strong>x = (-b plusmn; radic;(bsup2; - 4ac)) / 2a</strong></span>
+        </div>
+
+        <div class="caja-ejemplo" style="font-size: 16px; line-height: 1.5;">
+          <strong>Ejemplo resuelto:</strong><br>
+          xsup2; - 5x + 6 = 0<br>
+          (x - 3)(x - 2) = 0<br>
+          <strong>x&b_1; = 3, nbsp; x&b_2; = 2</strong>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3: Sistemas de Ecuaciones 2x2 -->
+      <div class="tarjeta-mate tarjeta-crema">
+        <h3>3. Sistemas de Ecuaciones 2x2</h3>
+        <p style="font-size: 18px; line-height: 1.6;">
+          Conjunto de dos ecuaciones con dos incógnitas ($x, y$) que deben cumplirse simultáneamente.
+        </p>
+
+        <div class="caja-ejemplo" style="font-size: 16px; line-height: 1.5; margin-bottom: 12px;">
+          <strong>Métodos de resolución:</strong><br>
+          • <strong>Suma y resta</strong> (Eliminación)<br>
+          • <strong>Sustitución</strong><br>
+          • <strong>Igualación</strong>
+        </div>
+
+        <div class="caja-ejemplo" style="font-size: 16px; line-height: 1.5;">
+          <strong>Ejemplo:</strong><br>
+          x + y = 10<br>
+          x - y = 2 nbsp;rarr;nbsp; <strong>x = 6, y = 4</strong>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="text-align: center; margin: 40px 0;">
+    <a href="/" style="text-decoration: none; background: #e2e8f0; color: #334155; padding: 12px 24px; border-radius: 10px; font-weight: bold; font-size: 16px;"></a>
+  </div>
+
+   <!-- Tarjeta 1: Método Gráfico -->
+      <div class="tarjeta-mate tarjeta-crema">
+        <h3>1. Método Gráfico</h3>
+        <p style="font-size: 18px; line-height: 1.6;">
+          Consiste en representar cada ecuación lineal como una recta en el plano cartesiano. La solución es el punto de intersección $(x, y)$ donde se cruzan ambas rectas.
+        </p>
+
+        <div class="caja-ejemplo" style="font-size: 16px; line-height: 1.5; margin-bottom: 12px;">
+          <strong>Tipos de solución visual:</strong><br>
+          • <strong>Rectas secantes:</strong> Una solución única (se cruzan).<br>
+          • <strong>Rectas paralelas:</strong> Sin solución (nunca se cruzan).<br>
+          • <strong>Rectas coincidentes:</strong> Infinitas soluciones (son la misma recta).
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Método por Determinantes (Regla de Cramer) -->
+      <div class="tarjeta-mate tarjeta-crema">
+        <h3>2. Método por Determinantes</h3>
+        <p style="font-size: 18px; line-height: 1.6;">
+          Usa arreglos numéricos (matrices) para encontrar el valor de las variables en un sistema mediante sus coeficientes (Regla de Cramer).
+        </p>
+
+        <div class="caja-ejemplo centro" style="font-size: 18px; margin-bottom: 12px;">
+          <strong>Fórmulas Principales:</strong><br><br>
+          <span style="color: #1e3a8a;"><strong>x = Delta;x / Delta; nbsp;nbsp;|nbsp;nbsp; y = Delta;y / Delta;</strong></span>
+        </div>
+
+        <div class="caja-ejemplo" style="font-size: 16px; line-height: 1.5;">
+          <strong>Pasos:</strong><br>
+          1. Calcular el determinante del sistema ($\Delta$).<br>
+          2. Calcular los determinantes auxiliares ($\Delta x$ y $\Delta y$).<br>
+          3. Dividir cada auxiliar entre el determinante general.
+        </div>
+      </div>
+
+      <!-- Tarjeta 3: Sistemas de Ecuaciones 3x3 -->
+      <div class="tarjeta-mate tarjeta-crema">
+        <h3>3. Sistemas 3x3</h3>
+        <p style="font-size: 18px; line-height: 1.6;">
+          Conjunto de tres ecuaciones con tres incógnitas ($x, y, z$). Representan tres planos tridimensionales que se intersectan en un único punto.
+        </p>
+
+        <div class="caja-ejemplo" style="font-size: 16px; line-height: 1.5; margin-bottom: 12px;">
+            <strong>Métodos comunes de solución:</strong><br>
+          • <strong>Regla de Sarrus:</strong> Extensión práctica de determinantes para matrices de 3x3.<br>
+          • <strong>Eliminación Gaussiana:</strong> Reducción progresiva de variables paso a paso.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="text-align: center; margin: 40px 0;">
+    <a href="/" style="text-decoration: none; background: #e2e8f0; color: #334155; padding: 12px 24px; border-radius: 10px; font-weight: bold; font-size: 16px;">⬅️ Regresar al Inicio</a>
+  </div>
+
+  <section class="videos">
+    <h2> Aprende mas con nuestros videos de apoyo </h2>
+
+    <h3> Sistema de ecuaciones 2x2 </h3>
+    <iframe src="https://www.youtube.com/embed/oQQfG1zIPMc"
+    title="Sistema de ecuaciones"
+    allowfullscreen>
+  </iframe>
+  </section>
+
+
+</body>
+</html>
+
+</article>
+

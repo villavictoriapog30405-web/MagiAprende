@@ -1,0 +1,105 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Aprende con Nosotros - MagiAprende</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Encabezado Principal -->
+    <header class="header-materia">
+        <h1>Aprende con Nosotros</h1>
+        <div class="slogan-badge">
+            Aquí te ayudamos a entender más las materias
+        </div>
+    </header>
+
+    <section class="seccion-flashcards">
+  <h2 class="titulo-flashcards">🎴 Tarjetas de Memorización</h2>
+  <p class="subtitulo-flashcards">Pasa el cursor (o toca) sobre la tarjeta para descubrir la respuesta:</p>
+
+  <div class="contenedor-tarjetas">
+    
+    <!-- Tarjeta 1: Matemáticas -->
+    <div class="tarjeta-flash">
+      <div class="tarjeta-inner">
+        <!-- Frente -->
+        <div class="tarjeta-frente mate">
+          <span class="materia-tag">Pensamiento Matemático</span>
+          <h3>¿Cuál es la fórmula general para ecuaciones de segundo grado?</h3>
+          <span class="pista">🔄 Haz clic o pasa el mouse para girar</span>
+        </div>
+        <!-- Reverso -->
+        <div class="tarjeta-atras mate">
+          <h3>Respuesta:</h3>
+          <p class="formula">$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$</p>
+          <p class="explicacion">Sirve para resolver cualquier ecuación cuadrática $ax^2 + bx + c = 0$.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta 2: Lengua y Comunicación -->
+    <div class="tarjeta-flash">
+      <div class="tarjeta-inner">
+        <!-- Frente -->
+        <div class="tarjeta-frente lengua">
+          <span class="materia-tag">Lengua y Comunicación</span>
+          <h3>¿Qué es una metáfora?</h3>
+          <span class="pista">🔄 Haz clic o pasa el mouse para girar</span>
+        </div>
+        <!-- Reverso -->
+        <div class="tarjeta-atras lengua">
+          <h3>Respuesta:</h3>
+          <p class="explicacion">Figura de pensamiento por la cual se traslada el sentido de una palabra a otra mediante una comparación implícita.</p>
+          <p class="ejemplo"><em>Ejemplo: "Sus cabellos son de oro".</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta 3: CNEyT -->
+    <div class="tarjeta-flash">
+      <div class="tarjeta-inner">
+        <!-- Frente -->
+        <div class="tarjeta-frente cneyt">
+          <span class="materia-tag">CNEyT</span>
+          <h3>¿Qué es la Fotosíntesis?</h3>
+          <span class="pista">🔄 Haz clic o pasa el mouse para girar</span>
+        </div>
+        <!-- Reverso -->
+        <div class="tarjeta-atras cneyt">
+          <h3>Respuesta:</h3>
+          <p class="explicacion">Proceso metabólico por el cual las plantas convierten la luz solar, agua y $CO_2$ en glucosa y oxígeno.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta 4: Filosofía -->
+<div class="tarjeta-flash">
+  <div class="tarjeta-inner">
+    <!-- Frente -->
+    <div class="tarjeta-frente filosofia">
+      <span class="materia-tag">Filosofía</span>
+      <h3>¿Qué es el "Mito de la Caverna" de Platón?</h3>
+      <span class="pista">🔄 Haz clic o pasa el mouse para girar</span>
+    </div>
+    <!-- Reverso -->
+    <div class="tarjeta-atras filosofia">
+      <h3>Respuesta:</h3>
+      <p class="explicacion">Es una alegoría que explica cómo los seres humanos viven en la ignorancia (viendo solo sombras) hasta que buscan el conocimiento real a través de la razón.</p>
+    </div >
+  </div>
+</div>
+
+  </div>
+  
+</section>
+
+<div style="text-align: center; margin: 40px 0;">
+    <a href="/" style="text-decoration: none; background: #e2e8f0; color: #334155; padding: 10px 20px; border-radius: 10px; font-weight: bold;">⬅️ Regresar al Inicio</a>
+     </div>
+
+
+
+</body>
+</html>
